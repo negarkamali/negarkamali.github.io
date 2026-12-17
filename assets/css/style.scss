@@ -3,6 +3,59 @@
 
 @import "jekyll-theme-minimalist";
 
+/* ===== Noto Sans @font-face =====
+   The remote theme declares these in its own `_sass/fonts.scss`, but it pulls that
+   partial in with `@use`, which GitHub Pages' Ruby Sass does not understand: the
+   statement is passed through to the CSS verbatim and the partial is never inlined,
+   so the compiled stylesheet ends up with no @font-face at all and the browser falls
+   back to Helvetica/Arial. The font files themselves are still published under
+   /assets/fonts/, so re-declaring them here (this file compiles via @import, which
+   Ruby Sass does understand) restores the intended typography. */
+@font-face {
+  font-family: 'Noto Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: local('Noto Sans'), local('Noto-Sans-regular'),
+       url('../fonts/Noto-Sans-regular/Noto-Sans-regular.woff2') format('woff2'),
+       url('../fonts/Noto-Sans-regular/Noto-Sans-regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: local('Noto Sans Bold'), local('Noto-Sans-700'),
+       url('../fonts/Noto-Sans-700/Noto-Sans-700.woff2') format('woff2'),
+       url('../fonts/Noto-Sans-700/Noto-Sans-700.woff') format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: local('Noto Sans Italic'), local('Noto-Sans-italic'),
+       url('../fonts/Noto-Sans-italic/Noto-Sans-italic.woff2') format('woff2'),
+       url('../fonts/Noto-Sans-italic/Noto-Sans-italic.woff') format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: local('Noto Sans Bold Italic'), local('Noto-Sans-700italic'),
+       url('../fonts/Noto-Sans-700italic/Noto-Sans-700italic.woff2') format('woff2'),
+       url('../fonts/Noto-Sans-700italic/Noto-Sans-700italic.woff') format('woff');
+}
+
+/* Bold purple CV link in the sidebar. Styled on the <a> rather than with <strong>:
+   the theme sets `strong { color: var(--clr-h1-and-bold) }`, which overrides the
+   link colour and renders the text near-black. */
+a.cv-link {
+  font-weight: 700;
+}
+
+
 .img-circle {
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
